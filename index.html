@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Central - Panel de Control</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🏥 Hospital Central</h2>
+        <nav>
+            <button onclick="verSeccion('fichas-general')" class="btn-nav active"><i class="fas fa-ticket-alt"></i> Fichas Generales</button>
+            <button onclick="verSeccion('registro-tb')" class="btn-nav"><i class="fas fa-user-plus"></i> Registro TB</button>
+            <button onclick="verSeccion('pacientes-tb')" class="btn-nav"><i class="fas fa-users"></i> Pacientes TB</button>
+            <button onclick="verSeccion('alertas-tb')" class="btn-nav"><i class="fas fa-exclamation-triangle"></i> Alertas TB</button>
+        </nav>
+    </div>
+
+    <div class="main-content">
+
+        <section id="sec-fichas-general" class="active">
+            <div class="header-sec">
+                <h1>Registro de Fichas Médicas</h1>
+                <p>Solicitud de consultas externas para medicina general y especialidades.</p>
+            </div>
+            <div class="card-formulario">
+                <form action="https://formspree.io/f/xkoejkwq" method="POST" id="form-ficha">
+                    <div class="input-group">
+                        <label for="nombre-gen">Nombre Completo del Paciente:</label>
+                        <input type="text" id="nombre-gen" name="nombre" placeholder="Ej. Carlos Mamani" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ci-gen">Cédula de Identidad (CI):</label>
+                        <input type="text" id="ci-gen" name="ci" placeholder="Número de documento" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="especialidad">Especialidad Médica:</label>
+                        <select id="especialidad" name="especialidad" required>
+                            <option value="" disabled selected>Seleccione una especialidad...</option>
+                            <option value="medicina-general">Medicina General</option>
+                            <option value="pediatria">Pediatría</option>
+                            <option value="cardiologia">Cardiología</option>
+                            <option value="traumatologia">Traumatología</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="fecha-gen">Fecha Requerida:</label>
+                        <input type="date" id="fecha-gen" name="fecha" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="turno">Turno:</label>
+                        <select id="turno" name="turno" required>
+                            <option value="" disabled selected>Seleccione un turno...</option>
+                            <option value="mañana">Mañana (08:00 - 12:00)</option>
+                            <option value="tarde">Tarde (14:00 - 18:00)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-enviar">Registrar Ficha General</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="sec-registro-tb">
+            <div class="header-sec">
+                <h1>Ingreso al Programa Especial TB</h1>
+                <p>Inicie el seguimiento estricto del tratamiento DOTS.</p>
+            </div>
+            <div class="card-formulario">
+                <form id="form-tb">
+                    <div class="input-group">
+                        <label>Nombre Completo del Paciente:</label>
+                        <input type="text" id="nombre-tb" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="input-group">
+                        <label>Cédula de Identidad (CI):</label>
+                        <input type="text" id="ci-tb" required placeholder="CI del paciente">
+                    </div>
+                    <div class="input-group">
+                        <label>Fecha Inicio Tratamiento:</label>
+                        <input type="date" id="fecha_inicio" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Fase del Tratamiento:</label>
+                        <select id="fase">
+                            <option value="Intensiva">Fase Intensiva (Diaria)</option>
+                            <option value="Continuación">Fase de Continuación</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-enviar" style="background-color: #2563eb;">Registrar en Programa TB</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="sec-pacientes-tb">
+            <h1>Panel de Seguimiento de Pacientes TB</h1>
+            <p style="margin-bottom: 20px;">Control de asistencia diaria a la toma de medicamentos.</p>
+            <div class="card-tablas">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>CI</th>
+                            <th>Fase Actual</th>
+                            <th>Inicio Tratamiento</th>
+                            <th>Estado Hoy</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="sec-alertas-tb">
+            <h1>Alertas Críticas de Inasistencia</h1>
+            <p style="margin-bottom: 20px;">Pacientes que no se presentaron a tomar su dosis en la fecha establecida.</p>
+            <div id="contenedor-alertas">
+                </div>
+        </section>
+
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

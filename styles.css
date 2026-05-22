@@ -1,0 +1,47 @@
+:root {
+    --primary: #007bff;
+    --dark-blue: #0f172a;
+    --danger: #ef4444;
+    --success: #28a745;
+    --bg: #f4f7f6;
+    --text: #333;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background-color: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+/* Menú Lateral */
+.sidebar { width: 260px; background: var(--dark-blue); color: white; padding: 30px 15px; flex-shrink: 0; }
+.sidebar h2 { margin-bottom: 40px; font-size: 20px; text-align: center; color: #38bdf8; }
+.btn-nav { width: 100%; background: none; border: none; color: #cbd5e1; padding: 14px 18px; text-align: left; 
+            font-size: 15px; cursor: pointer; border-radius: 6px; margin-bottom: 8px; transition: 0.3s; display: flex; align-items: center; gap: 10px;}
+.btn-nav:hover, .btn-nav.active { background: var(--primary); color: white; }
+
+/* Contenedor del Panel */
+.main-content { flex: 1; padding: 40px; overflow-y: auto; }
+section { display: none; }
+section.active { display: block; }
+.header-sec { margin-bottom: 25px; }
+
+/* Estilos de los Formularios en Bloques */
+.card-formulario, .card-tablas { background: white; width: 100%; max-width: 550px; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.card-tablas { max-width: 100%; }
+
+.input-group { display: flex; flex-direction: column; margin-bottom: 18px; }
+.input-group label { margin-bottom: 6px; font-weight: 600; color: #444; font-size: 0.95rem; }
+.input-group input, .input-group select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem; outline: none; transition: 0.3s; }
+.input-group input:focus, .input-group select:focus { border-color: var(--primary); box-shadow: 0 0 5px rgba(0, 123, 255, 0.2); }
+
+.btn-enviar { background-color: var(--success); color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+.btn-enviar:hover { opacity: 0.9; }
+
+/* Tablas e Indicadores */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 12px; border-bottom: 2px solid #f4f7f6; color: #666; }
+td { padding: 12px; border-bottom: 1px solid #f4f7f6; }
+.status { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+.status.asistio { background: #dcfce7; color: #15803d; }
+.status.falto { background: #fee2e2; color: #b91c1c; }
+
+/* Alertas */
+.alerta-item { background: white; border-left: 5px solid var(--danger); padding: 20px; margin-bottom: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
